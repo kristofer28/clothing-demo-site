@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleAI Demo Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #e8f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-10px, -10px) rotate(180deg); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-recommendations {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .ai-recommendations h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(45deg, #f0f2f5, #e1e8ed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover .product-image::before {
+            left: 100%;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 999;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .size-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .size-btn:hover, .size-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">StyleAI</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#men">Men</a></li>
+                <li><a href="#women">Women</a></li>
+                <li><a href="#accessories">Accessories</a></li>
+                <li><a href="#sale">Sale</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>AI-Powered Fashion</h1>
+            <p>Discover your perfect style with intelligent recommendations</p>
+        </section>
+
+        <section class="ai-recommendations">
+            <h2>
+                <span class="ai-badge">AI</span>
+                Personalized Recommendations
+            </h2>
+            <p>Your AI styling assistant will display personalized recommendations here based on your preferences, browsing history, and style profile.</p>
+            <div id="ai-recommendations-content" style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.5); border-radius: 10px; font-style: italic; color: #666;">
+                Connect your AI bot to see personalized recommendations appear here...
+            </div>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('men')">Men</button>
+            <button class="filter-btn" onclick="filterProducts('women')">Women</button>
+            <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+            <button class="filter-btn" onclick="filterProducts('sale')">Sale</button>
+        </section>
+
+        <section class="products-grid" id="products-grid">
+            <!-- Products will be generated by JavaScript -->
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <h2>Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #eee;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700;">
+                <span>Total: </span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Checkout</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Premium Cotton T-Shirt",
+                price: 29.99,
+                category: "men",
+                emoji: "👕",
+                description: "Soft, breathable cotton tee perfect for everyday wear",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 2,
+                name: "Elegant Summer Dress",
+                price: 79.99,
+                category: "women",
+                emoji: "👗",
+                description: "Flowing midi dress ideal for warm weather occasions",
+                sizes: ["XS", "S", "M", "L"]
+            },
+            {
+                id: 3,
+                name: "Classic Denim Jeans",
+                price: 89.99,
+                category: "men",
+                emoji: "👖",
+                description: "Timeless straight-fit jeans in premium denim",
+                sizes: ["28", "30", "32", "34", "36"]
+            },
+            {
+                id: 4,
+                name: "Stylish Sneakers",
+                price: 120.00,
+                category: "accessories",
+                emoji: "👟",
+                description: "Comfortable athletic shoes with modern design",
+                sizes: ["7", "8", "9", "10", "11"]
+            },
+            {
+                id: 5,
+                name: "Wool Blend Sweater",
+                price: 65.99,
+                category: "women",
+                emoji: "🧥",
+                description: "Cozy knit sweater perfect for cooler days",
+                sizes: ["XS", "S", "M", "L", "XL"]
+            },
+            {
+                id: 6,
+                name: "Leather Crossbody Bag",
+                price: 45.99,
+                category: "accessories",
+                emoji: "👜",
+                description: "Compact and stylish bag for daily essentials",
+                sizes: ["One Size"]
+            },
+            {
+                id: 7,
+                name: "Button-Down Shirt",
+                price: 55.99,
+                category: "men",
+                emoji: "👔",
+                description: "Crisp cotton shirt suitable for work or casual wear",
+                sizes: ["S", "M", "L", "XL", "XXL"]
+            },
+            {
+                id: 8,
+                name: "Floral Print Blouse",
+                price: 42.99,
+                category: "women",
+                emoji: "👚",
+                description: "Feminine blouse with delicate floral pattern",
+                sizes: ["XS", "S", "M", "L"]
+            },
+            {
+                id: 9,
+                name: "Sports Watch",
+                price: 199.99,
+                category: "accessories",
+                emoji: "⌚",
+                description: "Water-resistant digital watch with fitness tracking",
+                sizes: ["One Size"]
+            },
+            {
+                id: 10,
+                name: "Casual Hoodie - SALE",
+                price: 39.99,
+                originalPrice: 59.99,
+                category: "sale",
+                emoji: "🧳",
+                description: "Comfortable pullover hoodie, now on sale!",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 11,
+                name: "High-Waist Leggings",
+                price: 34.99,
+                category: "women",
+                emoji: "🩱",
+                description: "Stretchy athletic leggings for workout or casual wear",
+                sizes: ["XS", "S", "M", "L", "XL"]
+            },
+            {
+                id: 12,
+                name: "Canvas Sneakers - SALE",
+                price: 49.99,
+                originalPrice: 79.99,
+                category: "sale",
+                emoji: "👟",
+                description: "Classic low-top sneakers, perfect for everyday wear",
+                sizes: ["6", "7", "8", "9", "10", "11"]
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" data-category="${product.category}">
+                    <div class="product-image">
+                        ${product.emoji}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            $${product.price}
+                            ${product.originalPrice ? `<span style="text-decoration: line-through; color: #999; font-size: 0.9rem; margin-left: 0.5rem;">$${product.originalPrice}</span>` : ''}
+                        </div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="size-selector" id="sizes-${product.id}">
+                            ${product.sizes.map(size => `
+                                <button class="size-btn" onclick="selectSize(${product.id}, '${size}')" data-size="${size}">${size}</button>
+                            `).join('')}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary" onclick="quickView(${product.id})">Quick View</button>
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderProducts();
+        }
+
+        function selectSize(productId, size) {
+            const sizeContainer = document.getElementById(`sizes-${productId}`);
+            sizeContainer.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const sizeContainer = document.getElementById(`sizes-${productId}`);
+            const selectedSize = sizeContainer.querySelector('.size-btn.selected');
+            
+            if (!selectedSize) {
+                showToast('Please select a size first!');
+                return;
+            }
+
+            const cartItem = {
+                ...product,
+                selectedSize: selectedSize.dataset.size,
+                quantity: 1
+            };
+
+            const existingItem = cart.find(item => item.id === productId && item.selectedSize === cartItem.selectedSize);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(cartItem);
+            }
+
+            updateCartDisplay();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = cart.map(item => `
+                <div style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-weight: 600;">${item.name}</div>
+                        <div style="color: #666; font-size: 0.9rem;">Size: ${item.selectedSize} | Qty: ${item.quantity}</div>
+                        <div style="color: #667eea; font-weight: 700;">$${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id}, '${item.selectedSize}')" style="background: #ff4757; color: white; border: none; padding: 0.5rem; border-radius: 5px; cursor: pointer;">×</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(productId, size) {
+            cart = cart.filter(item => !(item.id === productId && item.selectedSize === size));
+            updateCartDisplay();
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        function quickView(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Quick View: ${product.name}\n\n${product.description}\n\nPrice: $${product.price}\nAvailable sizes: ${product.sizes.join(', ')}`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the page
+        renderProducts();
+
+        // Expose functions for AI bot integration
+        window.StyleAI = {
+            products: products,
+            cart: cart,
+            addRecommendation: function(recommendation) {
+                const container = document.getElementById('ai-recommendations-content');
+                container.innerHTML = recommendation;
+                container.style.fontStyle = 'normal';
+                container.style.color = '#333';
+            },
+            filterProducts: filterProducts,
+            addToCart: addToCart,
+            getCart: () => cart,
+            getProducts: () => products
+        };
+    </script>
+</body>
+</html>
